@@ -1,0 +1,51 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
+import Header from "@/components/ui/Header.astro";
+import Footer from "@/components/ui/Footer.astro";
+interface Props {
+  title: string;
+  subtitle: string;
+  bgImag: string;
+}
+const { title, subtitle, bgImag } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafetería desde 1939 : {title}</title>
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body class="bg-coffee-100">
+    <Header 
+      bgImag={bgImag}
+      subtitle={subtitle}
+      
+    />
+    
+    <slot name="before-main-content" />
+    
+    <main class="bg-white p-10 lg:p-20 max-w-7xl mx-auto lg:-mt-20 relative"
+      
+    >
+   <!--  <div transition:animate={slide({ duration: "0.5s" })}> -->
+      <h2 class="text-coffee-900 font-black text-center text-4xl pb-10 uppercase after:coffe-icon">{title}</h2>
+      <slot />
+    <!-- </div> -->
+      
+    </main>
+    <slot name="after-main-content" />
+    <Footer />
+  </body>
+</html>
